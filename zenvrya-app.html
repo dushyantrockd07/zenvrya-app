@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENVYRA - AI Tools Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(12px);
+            padding: 1.2rem 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.4);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2.1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ff88, #00d977, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: rgba(0, 255, 136, 0.9);
+            margin-top: 0.3rem;
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2.5rem;
+            background: radial-gradient(circle at center, rgba(0, 255, 136, 0.12) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, #ffffff, #00ff88, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            margin-bottom: 2.5rem;
+            color: #d0d0d0;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            font-weight: 400;
+        }
+
+        .founders-highlight {
+            background: rgba(0, 255, 136, 0.15);
+            padding: 1.8rem 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 255, 136, 0.5);
+            animation: fadeInUp 1s ease-out 0.4s both;
+            box-shadow: 0 12px 32px rgba(0, 255, 136, 0.2);
+        }
+
+        .founders-highlight strong {
+            color: #00ff88;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2.5rem;
+            padding-right: 2.5rem;
+        }
+
+        h2 {
+            font-size: 3.2rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            background: linear-gradient(135deg, #ffffff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .tool-card {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.12), transparent);
+            transition: left 0.5s;
+        }
+
+        .tool-card:hover::before {
+            left: 100%;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(0, 255, 136, 0.7);
+            box-shadow: 0 25px 50px rgba(0, 255, 136, 0.25);
+            background: rgba(20, 20, 20, 0.8);
+        }
+
+        .tool-icon {
+            font-size: 4.2rem;
+            color: #00ff88;
+            margin-bottom: 1.2rem;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 136, 0.5));
+        }
+
+        .tool-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .tool-card p {
+            color: #d0d0d0;
+            margin-bottom: 2.2rem;
+            font-weight: 400;
+        }
+
+        .tool-btn {
+            background: linear-gradient(135deg, #00ff88, #00d977, #00ff88);
+            color: #000;
+            padding: 1.1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 12px 35px rgba(0, 255, 136, 0.45);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .tool-btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .tool-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 18px 45px rgba(0, 255, 136, 0.65);
+        }
+
+        /* Extra Tools */
+        .extra-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Blog Section */
+        .blog-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.25rem;
+            line-height: 1.85;
+            background: rgba(20, 20, 20, 0.4);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .blog-content p {
+            margin-bottom: 1.8rem;
+            color: #d0d0d0;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2.2rem;
+            color: #d0d0d0;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 10, 0.9);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-top: 1px solid rgba(0, 255, 136, 0.4);
+            margin-top: 5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            nav {
+                padding: 0 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.7rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div>
+                <div class="logo">ZENVYRA</div>
+                <div class="subtitle">AI Tools Hub</div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to ZENVYRA</h1>
+        <p>All AI Tools in One Platform</p>
+        <div class="founders-highlight">
+            <strong>Founded by Dushyant Singh & Arpit Pandey</strong>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools">
+        <h2>Essential AI Tools</h2>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Chat AI</h3>
+                <p>Intelligent conversations with AI powered by GPT technology</p>
+                <a href="https://chat.openai.com" target="_blank" class="tool-btn">Try Chat AI</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-image"></i>
+                </div>
+                <h3>Image AI</h3>
+                <p>Create stunning images from text descriptions instantly</p>
+                <a href="https://leonardo.ai" target="_blank" class="tool-btn">Create Images</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>Video AI</h3>
+                <p>Transform text into professional videos automatically</p>
+                <a href="https://pictory.ai" target="_blank" class="tool-btn">Make Videos</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Resume AI</h3>
+                <p>Build perfect resumes with AI-powered templates</p>
+                <a href="https://resume.io" target="_blank" class="tool-btn">Build Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra Tools Section -->
+    <section id="extra-tools">
+        <h2>More Amazing Tools</h2>
+        <div class="extra-tools-grid tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>Canva</h3>
+                <p>Design anything with AI-powered templates</p>
+                <a href="https://www.canva.com" target="_blank" class="tool-btn">Design Now</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <h3>InVideo</h3>
+                <p>Create videos from text in minutes</p>
+                <a href="https://invideo.io" target="_blank" class="tool-btn">Create Video</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <h3>Remove.bg</h3>
+                <p>Remove backgrounds instantly with AI</p>
+                <a href="https://remove.bg" target="_blank" class="tool-btn">Remove BG</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>Copy.ai</h3>
+                <p>Generate marketing copy instantly</p>
+                <a href="https://copy.ai" target="_blank" class="tool-btn">Generate Copy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <h2>Story Behind ZENVYRA</h2>
+        <div class="blog-content">
+            <p>Dushyant Singh and Arpit Pandey, close friends since childhood, first dreamed of creating something extraordinary during their 12th class. Late nights filled with discussions about technology and innovation sparked the idea of ZENVYRA - a platform that would bring all AI tools together.</p>
+            <p>They faced countless challenges, but their unbreakable friendship and determination kept them going. Every line of code, every design decision, every obstacle overcome brought them closer to their vision.</p>
+            <p>Today, ZENVYRA stands as a testament to their hard work, passion, and belief that great things happen when dreamers take action. This is just the beginning of their journey to revolutionize how the world accesses AI technology.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About ZENVYRA</h2>
+        <div class="about-content">
+            <p>ZENVYRA is your ultimate destination for all AI-powered tools. Founded by visionary entrepreneurs <strong>Dushyant Singh & Arpit Pandey</strong>, we make cutting-edge AI accessible to everyone.</p>
+            <p>Our mission is simple: to connect creators, businesses, and innovators with the best AI tools in one premium platform. No more searching across the web - everything you need is right here.</p>
+            <p>Built with love, precision, and a passion for innovation by <strong>Dushyant Singh & Arpit Pandey</strong>.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ZENVYRA | Built by <strong>Dushyant Singh & Arpit Pandey</strong></p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.99)';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Observe all tool cards
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
